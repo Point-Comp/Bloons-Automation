@@ -209,11 +209,10 @@ Upgrades are applied with the game's own path hotkeys — `,` `.` `/` for paths 
 
 ## Known limitations
 
-- **Timing is open-loop.** Waits are tuned constants, not reads of game state, so a lag spike desynchronises the rest of the run. The only closed-loop signal is the defeat pixel.
+- **Timing is open-loop.** As waits are constant time values not conclusions from game state like the round number, a lag spike desynchronises the rest of the run. The only closed-loop signal is the defeat pixel.
 - **`pixelMatchesColor` is deprecated** and removed in recent `pyscreeze` releases; the pinned version in `requirements.txt` still has it. Replacing it with a direct `pyautogui.pixel()` comparison would future-proof the sensor.
 - **`is_running` is never reset**, so the flag only guards against a double-press of `d` within one process lifetime.
-- **Only `moabyard.py` releases held keys** in its `GameFail` handler — the others can theoretically leave a modifier stuck if a failure lands mid-keypress.
-- **Nothing adapts to the window.** Coordinates are absolute, so moving or resizing the game window invalidates every click and the defeat sensor with it. Resolving this properly would mean anchoring to a located reference image at startup and offsetting from it, rather than hard-coding — a worthwhile rewrite, and the reason `CoordinateFinder.py` exists in the first place.
+- **Nothing adapts to the window.** Coordinates are absolute, so moving or resizing the game window invalidates every click and the defeat sensor with it. Resolving this properly would mean anchoring to a located reference image at startup and offsetting from it. CoordinateFinder.py exists to make that legwork manageable.
 
 ---
 
