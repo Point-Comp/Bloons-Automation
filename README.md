@@ -9,7 +9,7 @@ Written in Python with `pyautogui`, `pynput`, and raw Quartz CoreGraphics events
 > Every coordinate in these scripts will be different across devices. The scripts are the working skeleton and the numbers inside them are placeholders you replace with your own using the included calibration tools.
 >
 
-https://youtu.be/4jUVA8L_fHY
+[![BTD6 Autoplay demo](https://img.youtube.com/vi/4jUVA8L_fHY/maxresdefault.jpg)](https://youtu.be/4jUVA8L_fHY)
 
 ---
 
